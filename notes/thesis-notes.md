@@ -44,6 +44,9 @@
 - reflect 需要但要轻：第二次失败才触发，结论只算线索，回合结束清空。
 - 新增必须对比的相关工作：REFLECT（CoRL 2023）。
 
+## 沟通偏好
+- 总是用中文回复用户（Exposé 正文用英文）。
+
 ## 仓库与写作（12/02）
 - 仓库：https://github.com/mingxin0532/MA 。`notes/` 存记忆文档和完整对话记录，`expose/` 存 LaTeX Exposé（英文），`AGENTS.md` 是给 agent 的入口。
 - 用户希望在本地 Cursor 里写，并延续这个 agent 的对话。以后更新记忆时，store 和仓库 `notes/` 两边同步。
