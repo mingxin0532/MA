@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\pizf}{$\pi_{0.5}$}
+
+\title{\vspace{-1.5cm}\textbf{Evidence-Grounded Dreaming for Robotic Harnesses:\\Lossless Multimodal Memory and Targeted VLA Improvement}\\[4pt]\large Master's Thesis Exposé (Draft)}
+\author{Mingxin Zhang\\[2pt]\small University: \textit{TBD} \quad Company: Agile Robots \quad Supervisors: \textit{TBD}}
+\date{\today}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\section{Introduction and Motivation}
+Vision-language-action (VLA) models such as \pizf{}~\cite{pi05} achieve high success on standard benchmarks but degrade sharply under perturbations of object positions or instructions; on LIBERO-PRO~\cite{liberopro}, models exceeding 90\% on LIBERO~\cite{libero} largely collapse once layouts or instructions change. A recent line of work therefore wraps a frozen VLA in an \emph{agentic harness}: a vision-language planner composes the VLA, exposed as a contact-rich primitive, with analytic motion primitives and stores experience in memory. Harness VLA~\cite{harnessvla} reports 82.4\% on LIBERO-PRO with this design, and ProactiveVLA~\cite{proactivevla}, SERA~\cite{sera}, and RoboMemory~\cite{robomemory} extend it with exploration, self-evolving harness rules, and multi-module memory.
+
+In these systems, memory is written \emph{online} as text: rules or primitive sequences are recorded right after an episode, judged by the same model that acted. Work on language agents shows that what is retained, and how it is verified, matters more than how much is stored: VISTA~\cite{vista} keeps lossless visual history and lets the agent re-inspect it on demand, while offline consolidation (``dreaming'') is used to correct and organise memory between sessions~\cite{sleeptime,generativeagents}. This thesis brings evidence-grounded, offline dreaming to robotic harnesses and connects it to VLA post-training.
+
+\section{Problem Statement}
+Current robotic harnesses (i)~discard most raw multimodal evidence and keep only text summaries or low-rate snapshots, (ii)~write memory online without verifying it against that evidence, so false success judgements (e.g.\ empty grasps) become persistent rules, and (iii)~do not distinguish \emph{why} an execution failed. As a result, wrong rules accumulate, and failures caused by the VLA's own capability limits are retried rather than fixed, because text rules cannot change low-level contact behaviour.
+
+\section{Related Work}
+\textbf{VLA harnesses.} Harness VLA~\cite{harnessvla} introduces a fixed primitive library around a frozen VLA, with task-specific traces and global rules written after success. ProactiveVLA~\cite{proactivevla} adds self-proposed exploration and an evidence review of candidate memories; its ablation suggests that \emph{which} experience is collected matters more than consolidation alone. SERA~\cite{sera} revises planning guidance, assessment criteria, and control rules from rollouts. RoboMemory~\cite{robomemory} combines spatial, temporal, episodic, and semantic memory with a planner--critic loop.
+
+\textbf{Reflection and memory consolidation.} Reflexion~\cite{reflexion} stores verbal lessons after failures; ExpeL~\cite{expel} and Agent Workflow Memory~\cite{awm} induce reusable insights and workflows; Voyager~\cite{voyager} builds a skill library. In robotics, REFLECT~\cite{reflect} summarises multimodal robot experience for failure explanation, EmbodiSkill~\cite{embodiskill} distinguishes faulty skills from faulty execution, and Robo-Cortex~\cite{robocortex} combines within-episode reflection with cross-episode principles. PEAM~\cite{peam} and When Robots Sleep~\cite{robotssleep} consolidate experience into weights, but without VLM-based failure attribution or VLA manipulation.
+
+\textbf{VLA post-training.} PLD~\cite{pld} freezes the VLA, trains residual RL specialists on failure regions, and distils their trajectories back with supervised fine-tuning.
+
+\textbf{Gap.} No existing work combines (a)~a lossless multimodal record of harness execution, (b)~offline verification and failure attribution against that record, and (c)~routing of attributed failures either to harness rules or to targeted VLA training.
+
+\section{Research Questions}
+\begin{enumerate}[label=\textbf{RQ\arabic*},leftmargin=*]
+  \item Does offline dreaming over a lossless multimodal ledger verify execution outcomes and attribute failures more accurately than online judgements?
+  \item Do dreaming-derived rules and targeted practice improve success on long-horizon tasks and reduce the recurrence of known failures, compared with online-only memory?
+  \item Does routing failures attributed to the VLA's capability limits into curated fine-tuning (and optionally residual RL) yield gains that text rules alone cannot provide?
+\end{enumerate}
+
+\section{Methodology}
+Figure~\ref{fig:system} shows the planned system.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  node distance=4mm and 3.5mm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,minimum height=8mm,inner sep=2.5pt},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+  \node[box,fill=blue!8] (plan) {Planner\\\footnotesize subgoals + visible\\[-2pt]\footnotesize completion conditions};
+  \node[box,fill=blue!8,right=of plan] (skill) {Skill API\\\footnotesize \texttt{vla\_act} (\pizf{}) +\\[-2pt]\footnotesize analytic primitives};
+  \node[box,fill=blue!8,right=of skill] (verify) {Verify\\\footnotesize per subgoal,\\[-2pt]\footnotesize vision first};
+  \node[box,fill=blue!8,right=of verify] (reflect) {Reflect\\\footnotesize on repeated\\[-2pt]\footnotesize failure};
+  \node[box,fill=gray!12,below=9mm of skill,minimum width=5.6cm] (ledger) {Ledger: append-only, per skill call\\\footnotesize RGB-D, proprioception, action chunks, F/T, state snapshots};
+  \node[box,fill=orange!12,below=9mm of ledger,minimum width=5.6cm] (dream) {Dream (offline)\\\footnotesize analyzer $\rightarrow$ reviewer $\rightarrow$ organizer};
+  \node[box,fill=green!10,left=12mm of dream] (rules) {Rule memory\\\footnotesize for the planner};
+  \node[box,fill=green!10,right=12mm of dream] (data) {Training pool\\\footnotesize curated SFT / residual RL};
+  \draw[arr] (plan) -- (skill);
+  \draw[arr] (skill) -- (verify);
+  \draw[arr] (verify) -- (reflect);
+  \draw[arr] (skill) -- (ledger);
+  \draw[arr] (verify.south) -- (verify.south |- ledger.north);
+  \draw[arr] (ledger) -- (dream);
+  \draw[arr] (dream) -- (rules);
+  \draw[arr] (dream) -- (data);
+  \draw[arr] (rules.north) |- (plan.west);
+  \begin{scope}[on background layer]
+    \node[draw=blue!40,dashed,rounded corners,fit=(plan)(reflect),inner sep=3pt,label={[font=\footnotesize]above:online}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption{Planned system: an online harness writes every skill call to a lossless ledger; offline dreaming verifies and attributes outcomes and routes them to rules or VLA training data.}
+\label{fig:system}
+\end{figure}
+
+\textbf{Online harness.} The planner decomposes a task into subgoals, each with a visually checkable completion condition, and calls skills: \texttt{vla\_act} wraps a frozen \pizf{} for contact-rich phases, analytic primitives handle staging and transport. After each subgoal a \emph{verifier} judges completion from before/after views and wrist-camera close-ups, with proprioceptive cues such as gripper width as auxiliary hints. Repeated failures trigger a short \emph{reflection} into episode-local working memory.
+
+\textbf{Lossless ledger.} Every skill call is appended with an identifier, parameters, expected and measured post-conditions, the online judgement, pre/post state snapshots, and pointers to raw high-rate data. The ledger is never rewritten; all memory is derived from it, and stored episodes can be replayed offline.
+
+\textbf{Evidence-grounded dreaming.} After a batch of episodes, an \emph{analyzer} re-checks each episode with read-only tools that crop and zoom past frames and read raw signals, attributing failures to (1)~wrong rules or plans, (2)~execution deviating from rules, or (3)~VLA capability limits. An independent \emph{reviewer} accepts candidate rules only if they cite existing ledger entries, and an \emph{organizer} deduplicates rules and keeps the always-loaded set small.
+
+\textbf{Two output channels.} Category (1) and (2) failures update the rule memory. Category (3) failures mark ledger segments and failure states for targeted practice and curated LoRA fine-tuning of \pizf{}; residual RL following PLD~\cite{pld} is an optional extension.
+
+\section{Evaluation Plan}
+Experiments run mainly in simulation on LIBERO-PRO~\cite{liberopro} and RoboCasa365~\cite{robocasa365}, which allow direct comparison with published harness results, with a small set of real-robot demonstrations. Simulator predicates provide ground truth for outcome and attribution accuracy. Baselines are the frozen \pizf{}, Harness VLA, and our harness with online-only memory. Ablations remove the ledger evidence tools, the reviewer, reflection, and dreaming-driven practice, and compare curated against uncurated fine-tuning. Metrics: task and subgoal success, false-success rate, failure-attribution accuracy, recurrence of known failures, number of VLA calls, and retention on original tasks.
+
+\section{Expected Contributions}
+\begin{enumerate}[leftmargin=*]
+  \item A lossless multimodal ledger and tool interface that make robotic harness memory verifiable and replayable.
+  \item An offline dreaming pipeline that verifies outcomes and attributes failures against raw evidence, with attribution accuracy as a measurable benchmark.
+  \item A routing mechanism that turns attributed failures into either harness rules or targeted VLA training data, with an empirical comparison of the two channels.
+\end{enumerate}
+
+\section{Timeline (6 months)}
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Months & Stage & Milestone \\
+\midrule
+1 & Harness base: Skill API, ledger, evidence tools on LIBERO-PRO & Stable logging and replay \\
+2--3 & Verify / reflect, dreaming pipeline, attribution & Checkpoint 1: attribution accuracy \\
+4 & Targeted practice and curated LoRA fine-tuning & Checkpoint 2: curated vs.\ uncurated SFT \\
+5 & Optional residual RL; RoboCasa365 and real-robot runs & Full evaluation \\
+6 & Analysis and writing & Thesis submission \\
+\bottomrule
+\end{tabularx}
+\end{center}
+If Checkpoint 2 shows no benefit or compute is insufficient, the thesis concentrates on RQ1--RQ2 with fine-tuning as a supplementary experiment.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
