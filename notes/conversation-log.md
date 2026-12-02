@@ -4759,3 +4759,964 @@ The repo is readable and already has a `main` branch, but the access grant was r
 *（工具：mcp）*
 
 *（工具：get_mcp_tools）*
+
+*（工具：mcp）*
+
+I'll inspect the transcript's structure with a script so I can convert it to a readable Markdown record without loading it all.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：run_terminal_cmd）*
+
+The transcript has the full history: 79 of your messages and all my visible replies. I'll convert it to Markdown and set up the repo structure.
+
+*（工具：run_terminal_cmd）*
+
+I'll save the converter as a reusable script so the log can be regenerated as the conversation continues.
+
+*（工具：search_replace）*
+
+*（工具：run_terminal_cmd）*
+
+No LaTeX is installed here, so I'll download the Tectonic engine and pull exact author lists from the arXiv API for the bibliography.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：run_terminal_cmd）*
+
+*（工具：run_terminal_cmd）*
+
+The arXiv BibTeX endpoint works. I'll fetch entries for the core references and check each title so no ID is wrong.
+
+*（工具：run_terminal_cmd）*
+
+All 20 IDs match. I'll look up the IDs for PLD, LIBERO-Pro and RoboCasa, which I don't have verified.
+
+*（工具：web_search）*
+
+*（工具：run_terminal_cmd）*
+
+---
+
+## 第 80 轮 · 用户
+
+我更想本地在cursor ide里面编写这个项目同时可以延续这个agent全部对话
+
+### 助手
+
+I'll check Cursor's documentation on continuing a cloud agent's conversation from the local IDE, so I give you the right steps.
+
+*（工具：get_mcp_tools）*
+
+*（工具：task_v2）*
+
+*（工具：search_replace）*
+
+*（工具：search_replace）*
+
+*（工具：search_replace）*
+
+Now the Exposé draft.
+
+*（工具：search_replace）*
+
+*（工具：run_terminal_cmd）*
+
+It compiles; the figure is about 2 cm too wide. I'll tighten it and render the pages to check the layout.
+
+*（工具：run_terminal_cmd）*
+
+The overflow isn't in the figure. I'll look at which lines it points to.
+
+*（工具：read_file）*
+
+*（工具：run_terminal_cmd）*
+
+Clean build with no warnings. I'll render the pages to images to check the page count and the figure.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：read_file）*
+
+*（工具：read_file）*
+
+*（工具：read_file）*
+
+*（工具：run_terminal_cmd）*
+
+*（工具：read_file）*
+
+The rule-memory arrow should enter the planner from the side instead of stopping under it.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：read_file）*
+
+The figure is clean now. I'll record the repo location in the notes, commit, and try pushing.
+
+*（工具：search_replace）*
+
+*（工具：run_terminal_cmd）*
+
+The push failed as expected: this machine has no GitHub credentials for your repo. I'll save the commit and the PDF to this agent's persistent storage so nothing is lost while you set up access.
+
+*（工具：run_terminal_cmd）*
+
+I've set up the repo and drafted the Exposé, but I couldn't push yet. Your Cursor account (mingxin.zhang@agile-robots.com) isn't linked to a GitHub account that can push to `mingxin0532/MA`. Everything is committed on a branch named `cursor/thesis-memory-expose-80a4`, with a backup copy and the PDF saved in this agent's storage, so nothing is lost.
+
+**What the branch contains:**
+- **`AGENTS.md`:** the entry point for any Cursor agent. It says which notes to read first, the decisions you've made, and how to build the Exposé. Cursor loads it automatically, so a local agent opening the repo gets your context.
+- **`notes/`:**
+  - The three memory documents (`thesis-notes.md`, `thesis-dreaming-plans.md`, `thesis-harness-design.md`).
+  - **`conversation-log.md`:** the whole conversation, 79 of your messages plus every visible reply of mine. My internal reasoning and raw tool output are left out.
+  - `scripts/export_conversation.py` regenerates the log as we keep talking.
+- **`expose/`:**
+  - **`main.tex`:** an English Exposé. It has the eight sections we discussed, research questions RQ1–RQ3, a system diagram and a 6-month timeline. The body is about 2.7 pages, 5 pages with references. University and supervisor names are left blank for you to fill in.
+  - **`references.bib`:** 23 entries. Each was taken from arXiv's BibTeX export and its title checked, so none are invented.
+  - It compiles cleanly with no warnings.
+
+**What you need to do:**
+1. **Grant access:** at cursor.com, go to Dashboard → Integrations → GitHub → Connect. Sign in as `mingxin0532` and install the Cursor GitHub App on the `MA` repo. Then tell me "好了" and I'll push the branch. If you'd rather have it on `main` directly, say so.
+2. **Set up locally:**
+   - Clone the repo and check out that branch.
+   - In Cursor, install the LaTeX Workshop extension plus TinyTeX.
+   - In `expose/`, run `latexmk -pdf main.tex`.
+3. **Continue this conversation:** in the Cursor desktop app, open the Command Palette (Ctrl/Cmd+Shift+P), choose **Open Agents Window**, and find this agent ("Corl2026 技术路线变化"). The full history is there and you can keep talking to me.
+
+**Limits on step 3:**
+- When you continue this conversation, my edits happen on this cloud machine. I push them and you run `git pull` locally.
+- The Agents Window also offers moving a cloud agent to your machine. Cursor's docs don't say whether the full history moves with it. If it doesn't, a new local agent still gets the context from `AGENTS.md` and `conversation-log.md`.
+
+From now on, when I update the memory documents I'll update both this agent's storage and the repo's `notes/`.
+
+---
+
+## 第 81 轮 · 用户
+
+总是和我说中文 告诉我要怎么办
+
+### 助手
+
+*（工具：search_replace）*
+
+好的，以后都用中文和你说。
+
+现在的情况是：仓库内容和 Exposé 初稿都已经准备好了，但还**推送不上去**。原因是你的 Cursor 账号（mingxin.zhang@agile-robots.com）还没有连接到能推送 `mingxin0532/MA` 的 GitHub 账号。所有内容都已经提交在 `cursor/thesis-memory-expose-80a4` 分支上，另外备份了一份在这个 agent 的存储里，不会丢失。
+
+## 你需要做的三步
+
+**第一步：授权 GitHub（必须先做）**
+1. 打开 cursor.com，进入 Dashboard → Integrations。
+2. 在 GitHub 那一行点 **Connect**，用 `mingxin0532` 这个 GitHub 账号登录。
+3. 安装 Cursor GitHub App 时，选择 `MA` 这个仓库，或者直接选所有仓库。
+4. 完成后回来告诉我"好了"，我就把分支推上去。如果你希望直接放到 `main` 分支，也一并告诉我。
+
+**第二步：在本地准备写 LaTeX**
+1. 在 Cursor 里克隆仓库：`git clone https://github.com/mingxin0532/MA.git`
+2. 切换到我推上去的分支（或者合并到 `main` 之后直接用 `main`）。
+3. 在 Cursor 扩展里安装 **LaTeX Workshop**，再安装 **TinyTeX**。
+4. 打开 `expose/main.tex`，保存时就会自动编译，右侧可以预览 PDF。
+
+**第三步：在本地继续这段对话**
+1. 在 Cursor 桌面版里按 `Ctrl/Cmd + Shift + P`，输入并选择 **Open Agents Window**。
+2. 在左侧列表里找到这个 agent（名字是"Corl2026 技术路线变化"），点开就能看到完整的对话，直接接着聊。
+
+## 需要注意的两点
+
+- 在 Agents Window 里继续和我对话时，我的修改发生在云端。我改完会推送到仓库，你在本地执行 `git pull` 就能拿到。
+- 如果你在本地新开一个 agent，它看不到这段对话本身。但仓库里的 `AGENTS.md` 会告诉它先读哪些笔记，`notes/conversation-log.md` 里有完整的对话记录，所以它也能接上上下文。
+
+## 仓库里已经有什么
+
+- `AGENTS.md`：给 agent 的入口说明，包括先读哪些文件、你已经做过的决定，以及"总是用中文回复"。
+- `notes/`：三份记忆文档，加上完整的对话记录。
+- `expose/`：英文 Exposé 初稿（`main.tex`），以及 23 条逐一核对过标题的参考文献（`references.bib`）。目前正文约 2.7 页，加上参考文献共 5 页。学校和导师的名字留空了，等你来填。
+
+先做第一步，做完告诉我就行。
+
+---
+
+## 第 82 轮 · 用户
+
+在 GitHub 那一行点 Connect，用 mingxin0532 这个 GitHub 账号登录。我已经完成这个了
+
+### 助手
+
+I'll request access to the repo again now that GitHub is connected.
+
+*（工具：ask_question）*
+
+Access granted. Pushing the branch now.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：mcp）*
+
+推送成功了。所有内容现在都在你的仓库里，分支名是 `cursor/thesis-memory-expose-80a4`：[在 GitHub 上查看](https://github.com/mingxin0532/MA/tree/cursor/thesis-memory-expose-80a4)。
+
+接下来你在本地这样做：
+
+**1. 把分支合并到 `main`**（推荐，之后本地只用 `main` 就行）
+打开上面的链接，GitHub 页面顶部会提示 "Compare & pull request"。点进去创建一个 PR，然后点 **Merge**。如果你希望由我来合并，告诉我即可。
+
+**2. 在本地克隆并打开**
+```bash
+git clone https://github.com/mingxin0532/MA.git
+```
+然后在 Cursor 里打开这个文件夹。如果还没合并，先执行 `git checkout cursor/thesis-memory-expose-80a4`。
+
+**3. 配置 LaTeX**
+- 在 Cursor 扩展里安装 **LaTeX Workshop**。
+- 安装 **TinyTeX**（官网 yihui.org/tinytex 有各个系统的一行安装命令）。
+- 打开 `expose/main.tex`，保存时会自动编译，右侧可以预览 PDF。
+
+**4. 继续这段对话**
+在 Cursor 里按 `Ctrl/Cmd + Shift + P`，选择 **Open Agents Window**，找到"Corl2026 技术路线变化"这个 agent，接着聊就可以。我改完的内容会推送到仓库，你在本地执行 `git pull` 就能同步。
+
+另外，这个仓库现在也挂在我这边了，以后我会自动读取里面的 `AGENTS.md`。更新记忆时，我会同时改这个 agent 的存储和仓库里的 `notes/`。
+
+---
+
+## 第 83 轮 · 用户
+
+没有找到Open Agents Window
+
+### 助手
+
+你的 Cursor 版本里没有 Open Agents Window 这个名字，但截图里第一项 **"Grok Build: Open Cloud Agent by ID"** 就是我们要的，可以直接打开这个云端 agent。
+
+## 操作步骤
+
+1. 按 `Ctrl + Shift + P`，选择 **Grok Build: Open Cloud Agent by ID**。
+2. 在弹出的输入框里粘贴这个 agent 的 ID：
+
+```
+bc-27e51952-290b-429e-bedc-07742e6680a4
+```
+
+3. 回车后就能看到完整的对话，在下面的输入框里接着和我聊即可。
+
+如果它要求输入的是链接而不是 ID，就粘贴这个：
+
+```
+https://cursor.com/agents/bc-27e51952-290b-429e-bedc-07742e6680a4
+```
+
+## 另外两个入口（备用）
+
+- 编辑器右上角的 **Agent** 按钮（截图右上角那个蓝色按钮），点开后通常有一个 agent 列表，云端 agent 也会显示在里面，名字是"Corl2026 技术路线变化"。
+- 浏览器直接打开上面那个链接，在网页上继续对话也可以。
+
+打开之后，你在本地改 `main.tex`，在这里让我帮忙修改的话，我改完会推送到仓库，你执行 `git pull` 同步就行。
+
+---
+
+## 第 84 轮 · 用户
+
+我已经安装了 为什么还不能预览
+
+### 助手
+
+原因在日志最后几行：`spawn latexmk ENOENT`。意思是 LaTeX Workshop **找不到 `latexmk` 这个程序**。日志里列出的 PATH 也没有 TinyTeX 的目录，说明 Cursor 还没识别到 TinyTeX。常见原因有两个：Cursor 是在安装 TinyTeX 之前打开的，环境变量还没刷新；或者 TinyTeX 没有加进 PATH。
+
+按下面的顺序排查：
+
+## 1. 完全重启 Cursor
+
+关掉所有 Cursor 窗口（不只是关闭标签页）再重新打开，然后保存一下 `main.tex`。很多时候这一步就能解决。
+
+## 2. 检查 TinyTeX 是否在 PATH 里
+
+如果重启后还不行，打开一个**新的 PowerShell 窗口**，运行：
+
+```powershell
+latexmk -v
+pdflatex --version
+```
+
+- **两个都能显示版本号**：说明安装没问题，只是 Cursor 没刷新，再完全重启一次 Cursor。
+- **提示找不到命令**：看看 `C:\Users\13370\AppData\Roaming\TinyTeX\bin\windows` 这个文件夹是否存在。
+  - 存在：在 PowerShell 里运行下面这行，把它加进 PATH，然后重启 Cursor。
+    ```powershell
+    & "$env:APPDATA\TinyTeX\bin\windows\tlmgr.bat" path add
+    ```
+  - 不存在：说明 TinyTeX 没装成功，需要重新安装。
+
+## 3. 安装这份 Exposé 需要的宏包
+
+TinyTeX 是精简版，默认缺几个这份文件要用的宏包。在 PowerShell 里运行一次：
+
+```powershell
+tlmgr install latexmk lm microtype enumitem pgf booktabs ieeetran
+```
+
+装完后保存 `main.tex`，右上角点预览按钮（或者按 `Ctrl + Alt + V`），就能看到 PDF 了。
+
+## 备选方案：改用 Tectonic
+
+如果上面的方法折腾不通，可以换成 Tectonic。它缺什么宏包会自动下载，不需要用 `tlmgr` 手动安装：
+
+1. 在 PowerShell 里安装：`winget install TectonicTypesetting.Tectonic`
+2. 在 Cursor 的 `settings.json` 里加上下面这段，让 LaTeX Workshop 用 Tectonic 编译：
+
+```json
+"latex-workshop.latex.recipes": [
+  { "name": "tectonic", "tools": ["tectonic"] }
+],
+"latex-workshop.latex.tools": [
+  {
+    "name": "tectonic",
+    "command": "tectonic",
+    "args": ["--synctex", "--keep-logs", "%DOC%.tex"]
+  }
+]
+```
+
+这份 Exposé 在我这边就是用 Tectonic 编译通过的，所以这条路一定能走通。
+
+如果哪一步报错，把错误信息截图发我就行。
+
+---
+
+## 第 85 轮 · 用户
+
+我已经重启了 但是我现在不知道如何预览
+
+### 助手
+
+右键菜单里没有预览选项是正常的，LaTeX Workshop 的预览入口不在那里。另外，**要先编译成功，才能预览**。按下面的顺序来：
+
+## 1. 先编译
+
+1. 在编辑区打开 `main.tex`，让光标停在正文里。
+2. 按 `Ctrl + Alt + B`（Build LaTeX project），或者按 `Ctrl + S` 保存，也会触发自动编译。
+3. 编译完成后，左边文件树的 `expose` 文件夹里会出现 **`main.pdf`**。
+
+## 2. 再预览
+
+任选一种：
+
+- **快捷键**：按 `Ctrl + Alt + V`，第一次会让你选择打开方式，选 **"VSCode tab"**，PDF 就会在右侧分屏显示。
+- **右上角按钮**：编辑器右上角有一个"放大镜加文档"样子的图标（View LaTeX PDF），点它。
+- **侧边栏**：最左侧活动栏里有一个 **TEX** 图标，点开后选 **View LaTeX PDF → View in VSCode tab**。
+- **最简单的办法**：编译出 `main.pdf` 之后，直接在文件树里点击它，也能打开。
+
+## 3. 如果编译失败
+
+按 `Ctrl + Alt + B` 之后左下角显示红色的叉，或者没有生成 `main.pdf`，就打开底部的 **Output** 面板，右上角下拉框选 **LaTeX Workshop**，看最后几行：
+
+- 还是 **`spawn latexmk ENOENT`**：说明 Cursor 仍然找不到 TinyTeX。在 PowerShell 里运行 `latexmk -v` 看看能不能找到，按我上一条消息的第 2 步处理。
+- 出现 **`File 'xxx.sty' not found`**：说明缺宏包，运行上一条消息第 3 步的 `tlmgr install ...` 那行命令。
+
+把 Output 面板最后的报错截图发给我，我帮你看具体是哪一步的问题。
+
+---
+
+## 第 86 轮 · 用户
+
+@extension-output-James-Yu.latex-workshop-#1-LaTeX Workshop.workspaceId-cfcf17e8cb9c1ea5357ce4498b3bda66 (78-119)
+
+### 助手
+
+日志说明问题还是同一个：`spawn latexmk ENOENT`，Cursor 找不到 `latexmk`。日志第 94 行列出了 Cursor 看到的完整 PATH，里面**没有任何 TinyTeX 的路径**。所以不是重启的问题，而是 TinyTeX 根本不在 PATH 里，很可能没有装成功。后面预览报 `main.pdf` 不存在，也只是因为编译没成功、没生成 PDF。
+
+## 第一步：确认 TinyTeX 到底装没装
+
+打开 PowerShell（开始菜单搜 PowerShell），运行：
+
+```powershell
+Test-Path "$env:APPDATA\TinyTeX\bin\windows\latexmk.exe"
+```
+
+### 情况 A：输出 `True`（已经装了，只是没进 PATH）
+
+运行下面这行，把 TinyTeX 加进 PATH：
+
+```powershell
+& "$env:APPDATA\TinyTeX\bin\windows\tlmgr.bat" path add
+```
+
+然后**完全退出 Cursor**（右下角托盘里如果有图标也要退出）再打开。
+
+### 情况 B：输出 `False`（没装成功）
+
+在 PowerShell 里运行下面两行安装 TinyTeX，需要几分钟：
+
+```powershell
+Invoke-WebRequest https://yihui.org/tinytex/install-windows.bat -OutFile "$env:TEMP\install-tinytex.bat"
+& "$env:TEMP\install-tinytex.bat"
+```
+
+装完后**关掉这个 PowerShell，重新打开一个**，运行 `latexmk -v`。能看到版本号就说明成功了。
+
+## 第二步：安装这份文件需要的宏包
+
+在新的 PowerShell 里运行：
+
+```powershell
+tlmgr install latexmk lm microtype enumitem pgf booktabs ieeetran
+```
+
+## 第三步：编译和预览
+
+完全退出 Cursor 再打开，打开 `main.tex`：
+1. 按 `Ctrl + Alt + B` 编译，`expose` 文件夹里会出现 `main.pdf`。
+2. 按 `Ctrl + Alt + V`，选 **VSCode tab**，右侧就会显示 PDF。
+
+## 如果重启后 Cursor 还是找不到
+
+可以不依赖 PATH，直接告诉 LaTeX Workshop 程序在哪。在 Cursor 里按 `Ctrl + Shift + P`，选择 **Preferences: Open User Settings (JSON)**，加入下面这段（`13370` 是你的用户名，日志里显示的就是这个）：
+
+```json
+"latex-workshop.latex.tools": [
+  {
+    "name": "latexmk",
+    "command": "C:\\Users\\13370\\AppData\\Roaming\\TinyTeX\\bin\\windows\\latexmk.exe",
+    "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "-pdf", "-outdir=%OUTDIR%", "%DOC%"]
+  }
+]
+```
+
+先运行第一步那行 `Test-Path`，把结果（`True` 还是 `False`）告诉我，我再带你走下一步。
+
+---
+
+## 第 87 轮 · 用户
+
+@c:\Users\13370\.cursor\projects\c-Users-13370-Desktop-MA\terminals\1.txt:7-25
+
+### 助手
+
+That URL returned 404. I'll check the correct TinyTeX installer address and the Tectonic option from here before giving you a new command.
+
+*（工具：run_terminal_cmd）*
+
+是我给错了地址，正确的文件名是 `install-bin-windows.bat`。我刚在这边确认过，这个地址可以访问。
+
+## 重新安装 TinyTeX
+
+在 PowerShell 里运行：
+
+```powershell
+Invoke-WebRequest https://yihui.org/tinytex/install-bin-windows.bat -OutFile "$env:TEMP\install-tinytex.bat"
+& "$env:TEMP\install-tinytex.bat"
+```
+
+它会下载并安装 TinyTeX，大约需要几分钟，期间窗口会滚动很多输出，等它自己结束即可。
+
+## 装完之后
+
+1. **关掉当前的 PowerShell，重新打开一个**（让新的 PATH 生效），运行：
+   ```powershell
+   latexmk -v
+   ```
+   能看到版本号就说明装好了。
+2. 安装这份文件需要的宏包：
+   ```powershell
+   tlmgr install latexmk lm microtype enumitem pgf booktabs ieeetran
+   ```
+3. **完全退出 Cursor 再打开**，打开 `main.tex`：
+   - 按 `Ctrl + Alt + B` 编译
+   - 按 `Ctrl + Alt + V`，选 **VSCode tab** 预览
+
+注意：如果你是在 Cursor 内置的终端里运行这些命令，第 1 步要关掉的是 Cursor 本身，因为内置终端继承的是 Cursor 启动时的 PATH，只关终端不够。
+
+如果哪一步报错，把输出发给我。
+
+---
+
+## 第 88 轮 · 用户
+
+可是我已经安装拓展了啊
+
+### 助手
+
+对，LaTeX Workshop 扩展你已经装好了，这一步没问题。但它和 TinyTeX 是**两样不同的东西**，两个都要装：
+
+| | 是什么 | 你的情况 |
+|---|---|---|
+| **LaTeX Workshop**（扩展） | 编辑器里的"遥控器"：负责按快捷键触发编译、显示 PDF 预览、标出错误位置 | ✅ 已装 |
+| **TinyTeX**（TeX 发行版） | 真正把 `.tex` 变成 PDF 的"编译器"，里面包含 `latexmk`、`pdflatex` 等程序 | ❌ 还没装（刚才 `Test-Path` 返回了 `False`） |
+
+日志里的 `spawn latexmk ENOENT` 就是扩展在说："我想调用 `latexmk` 来编译，但电脑上找不到这个程序。"
+
+这和写 Python 是一样的道理：Cursor 里装了 Python 扩展，并不等于电脑上装了 Python 解释器，代码照样跑不起来。
+
+所以接下来只需要运行我上一条消息里那两行命令，把 TinyTeX 装上：
+
+```powershell
+Invoke-WebRequest https://yihui.org/tinytex/install-bin-windows.bat -OutFile "$env:TEMP\install-tinytex.bat"
+& "$env:TEMP\install-tinytex.bat"
+```
+
+装完之后完全退出 Cursor 再打开，按 `Ctrl + Alt + B` 编译，再按 `Ctrl + Alt + V` 就能预览了。
+
+---
+
+## 第 89 轮 · 用户
+
+@c:\Users\13370\.cursor\projects\c-Users-13370-Desktop-MA\terminals\1.txt:25-53
+
+### 助手
+
+这次下载成功了，但运行时被拦下来了：**"应用程序控制策略已阻止此文件"**。这不是命令写错了，而是 Windows 的安全策略不允许运行从网上下载的、没有签名的程序。TinyTeX 的安装包正好属于这一类。
+
+这个策略通常来自两种情况：
+- **公司电脑**：IT 部门统一设置的策略（你的电脑装了 Pulse Secure VPN，有可能是公司配的）。
+- **个人电脑**：Windows 11 的"智能应用控制"（Smart App Control）。
+
+无论哪种情况，都**不建议**去关掉这个策略：公司电脑上关不了，个人电脑上关掉后基本无法再打开。换一个能通过检查的方案更稳妥。
+
+## 方案一：改装 MiKTeX（推荐先试）
+
+MiKTeX 是另一个 TeX 发行版，安装包带正式签名，通常能通过这类检查。
+
+1. 在 PowerShell 里运行：
+   ```powershell
+   winget install MiKTeX.MiKTeX
+   ```
+2. 安装过程中如果问到 **"Install missing packages on-the-fly"**（自动安装缺失的宏包），选 **Yes**（即总是安装）。
+3. **完全退出 Cursor 再打开**。
+4. MiKTeX 自带的 `latexmk` 需要另外装 Perl，所以我们换一种不用 `latexmk` 的编译方式：
+   - 点 Cursor 最左侧的 **TEX** 图标。
+   - 展开 **Build LaTeX project**，点 **Recipe: pdflatex ➞ bibtex ➞ pdflatex × 2**。
+   - 第一次编译时，MiKTeX 可能会弹窗提示安装宏包，点安装即可。
+5. 编译成功后按 `Ctrl + Alt + V`，选 **VSCode tab** 预览。
+
+如果 MiKTeX 也被拦截，基本可以确定是公司的统一策略，那就用方案二或方案三。
+
+## 方案二：用 Overleaf 写（不用安装任何东西）
+
+1. 打开 overleaf.com，注册登录。
+2. 新建项目，选 **Upload Project**，把 `expose` 文件夹打包成 zip 上传（里面有 `main.tex` 和 `references.bib`）。
+3. 直接在网页上编辑和预览。
+
+缺点是不能在 Cursor 里写，改完需要手动下载，再放回仓库。
+
+## 方案三：请公司 IT 帮忙装
+
+如果这是公司电脑，可以直接请 IT 安装 **MiKTeX** 或 **TeX Live**。这是写论文的常规软件，一般都会批准。
+
+## 在那之前
+
+你也可以先在 Cursor 里正常编辑 `main.tex`，然后在这个对话里告诉我，我在云端编译、检查报错，并把生成的 PDF 推送到仓库，你 `git pull` 后就能直接打开看效果。
+
+建议先试方案一，把 `winget install MiKTeX.MiKTeX` 的结果告诉我。
+
+---
+
+## 第 90 轮 · 用户
+
+MiKTeX我已经安装完毕并且重启cursor了
+
+### 助手
+
+很好。接下来要做的是让 LaTeX Workshop 不再调用 `latexmk`，改用 MiKTeX 自带的 `pdflatex` 和 `bibtex`。
+
+## 第一步：确认 MiKTeX 能被找到
+
+在 Cursor 内置终端里运行：
+
+```powershell
+pdflatex --version
+```
+
+能看到 `MiKTeX-pdfTeX ...` 这样的版本信息就说明没问题。如果提示找不到命令，告诉我。
+
+## 第二步：把默认编译方式改掉
+
+LaTeX Workshop 默认用 `latexmk`，每次保存都会去调用它然后报错，所以要把默认方式改掉。
+
+1. 按 `Ctrl + Shift + P`，输入并选择 **Preferences: Open User Settings (JSON)**。
+2. 在最外层的大括号 `{ }` 里加入下面这段。如果里面已经有其他设置，记得在上一行末尾补一个英文逗号。
+
+```json
+"latex-workshop.latex.recipes": [
+  {
+    "name": "pdflatex -> bibtex -> pdflatex x2",
+    "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"]
+  }
+],
+"latex-workshop.latex.tools": [
+  {
+    "name": "pdflatex",
+    "command": "pdflatex",
+    "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
+  },
+  {
+    "name": "bibtex",
+    "command": "bibtex",
+    "args": ["%DOCFILE%"]
+  }
+]
+```
+
+3. 保存这个设置文件。
+
+## 第三步：编译和预览
+
+1. 打开 `expose/main.tex`，按 `Ctrl + Alt + B` 编译。
+2. **第一次编译时，MiKTeX 可能会弹窗**提示需要安装 `tikz`、`enumitem`、`IEEEtran` 等宏包，点 **Install**。可能会弹好几次，每次都点安装。第一次编译会比较慢。
+3. 编译完成后，`expose` 文件夹里会出现 `main.pdf`。
+4. 按 `Ctrl + Alt + V`，选 **VSCode tab**，右侧就会显示 PDF。
+
+之后每次保存 `main.tex`，都会自动重新编译并刷新预览。
+
+如果编译失败，打开底部 **Output** 面板，右上角下拉框选 **LaTeX Workshop**，把最后几行报错发给我。
+
+---
+
+## 第 91 轮 · 用户
+
+@settings.json (1-28) 已经保存 打开 expose/main.tex，按 Ctrl + Alt + B 编译。没有反应
+
+### 助手
+
+你的设置文件没有问题，格式是对的。按 `Ctrl + Alt + B` 没反应，很可能是这个快捷键被 Cursor 自己占用了：新版 VS Code 和 Cursor 里，`Ctrl + Alt + B` 是"切换右侧边栏"，按了只会让右边的面板开合，不会编译。
+
+换下面任一方式来编译：
+
+## 方式一：命令面板（最可靠）
+
+1. 按 `Ctrl + Shift + P`。
+2. 输入 **LaTeX Workshop: Build LaTeX project**，回车。
+
+## 方式二：侧边栏按钮
+
+1. 点 Cursor 最左侧活动栏里的 **TEX** 图标。
+2. 点 **Build LaTeX project**，或者展开它，点 **Recipe: pdflatex -> bibtex -> pdflatex x2**。
+
+## 方式三：保存时自动编译
+
+在 `main.tex` 里随便改一个字再按 `Ctrl + S`，LaTeX Workshop 默认会在保存时自动编译。
+
+## 编译时要留意
+
+- **MiKTeX 第一次编译会弹窗**，提示安装缺失的宏包。这个窗口有时会藏在 Cursor 后面，**看看任务栏有没有新出现的 MiKTeX 图标**。每次弹出都点 **Install**，可能会弹好几次。如果没点，编译会一直卡着，看起来就像没反应。
+- 左下角状态栏会显示编译进度：转圈表示正在编译，绿色对勾表示成功，红色叉表示失败。
+
+## 编译成功后预览
+
+`expose` 文件夹里出现 `main.pdf` 后，按 `Ctrl + Shift + P`，输入 **LaTeX Workshop: View LaTeX PDF file**，选 **VSCode tab**。也可以直接在文件树里点击 `main.pdf`。
+
+如果用命令面板编译后还是没反应或报错，打开底部 **Output** 面板，右上角下拉框选 **LaTeX Workshop**，把最后几行发给我。
+
+---
+
+## 第 92 轮 · 用户
+
+没有任何反应   方法二我没有找到你的图标 方法三也没反应 最后报错@extension-output-James-Yu.latex-workshop-#2-LaTeX Compiler.workspaceId-cfcf17e8cb9c1ea5357ce4498b3bda66 (1-16)
+
+### 助手
+
+这条报错说明了原因：**LaTeX Workshop 还在用 `latexmk`**，没有用我们新设置的编译方式。状态栏左下角也显示着 "latexmk"。MiKTeX 的 `latexmk` 需要 Perl，你的电脑上没有，所以失败了。
+
+最省事的办法是**直接装上 Perl**，这样默认的 `latexmk` 也能用，以后不用再折腾编译方式。
+
+## 推荐：安装 Perl
+
+1. 在终端里运行：
+   ```powershell
+   winget install StrawberryPerl.StrawberryPerl
+   ```
+2. 装完后**完全退出 Cursor 再打开**，在终端里运行 `perl -v`，能看到版本号就说明装好了。
+3. 打开 `main.tex`，按 `Ctrl + Shift + P`，选 **LaTeX Workshop: Build LaTeX project**。
+4. MiKTeX 第一次编译可能会弹窗要求安装宏包，留意任务栏，每次都点 **Install**。
+5. 编译成功后，按 `Ctrl + Shift + P`，选 **LaTeX Workshop: View LaTeX PDF file**，再选 **VSCode tab**。
+
+装好 Perl 之后，`settings.json` 里我们加的那两段可以删掉，也可以保留，都不影响。
+
+## 如果 Perl 也被安全策略拦截
+
+那就强制使用我们设置的、不需要 Perl 的编译方式：
+
+1. 按 `Ctrl + Shift + P`，输入 **LaTeX Workshop: Build with recipe**，回车。
+2. 在弹出的列表里选 **pdflatex -> bibtex -> pdflatex x2**。
+3. 为了让以后保存时也用这个方式，在 `settings.json` 里再加一行（加在第 9 行后面，注意末尾的逗号）：
+   ```json
+   "latex-workshop.latex.recipe.default": "first",
+   ```
+
+## 关于方法二找不到图标
+
+你的 Cursor 把侧边栏的图标放在了**顶部一排**（截图左上角那几个小图标）。TEX 图标被收进了最右边那个 **"⌄" 下拉箭头**里，点开就能看到。
+
+## 另外
+
+报错最后一行的 "you have not checked for MiKTeX updates" 只是提醒，不影响编译。有空的话，可以在开始菜单打开 **MiKTeX Console**，点一下 **Check for updates**，这个提示就不会再出现了。
+
+---
+
+## 第 93 轮 · 用户
+
+帮我想几个牛逼的题目
+
+### 助手
+
+下面是几组题目，都是英文的（Exposé 用英文），每个附中文说明。我按风格分成三类，最后给出推荐。
+
+## 一、"响亮名字 + 学术副标题"（适合论文和以后投稿）
+
+1. **Lucid Dreaming for Robots: Evidence-Grounded Memory Consolidation for VLA Harnesses**
+   "清醒梦"指做梦时知道自己在做梦，对应你的 dreaming 必须对照原始证据核验、不会胡编。比喻贴切，也容易记住。
+
+2. **Dream, Verify, Improve: Offline Memory Consolidation for Targeted VLA Post-Training**
+   三个动词就是你的主线：离线整理、证据核验、定向改进 VLA。
+
+3. **From Dreams to Weights: Routing Robot Experience into Rules and VLA Fine-Tuning**
+   突出你和现有工作最大的区别：dreaming 的结果不只是文本规则，还能写进权重。适合方案 B 做成的情况。
+
+4. **Sleep on It: Evidence-Grounded Dreaming over Lossless Multimodal Robot Memory**
+   英语习语 "sleep on it" 意思是"睡一觉再想想"，正好对应离线整理，读起来很口语化。
+
+## 二、突出"无损记忆"和"证据"
+
+5. **Remember Everything, Learn What Matters: Lossless Multimodal Memory and Offline Dreaming for Robotic Harnesses**
+   前半句是 Ledger 全量保存，后半句是 dreaming 筛选和归因，形成对比。
+
+6. **No Rule Without Evidence: Verifiable Memory for Long-Horizon Robot Manipulation**
+   像一句原则口号，直接点出核心主张：每条规则都必须能追溯到原始证据。
+
+7. **Keeping the Ledger: Lossless Multimodal Memory and Failure Attribution for VLA-Based Harnesses**
+   直接用了你系统里的 Ledger 概念，有记账的意味，也比较有辨识度。
+
+## 三、稳妥的纯学术标题（适合学校的正式题目）
+
+8. **Evidence-Grounded Offline Dreaming for Robotic Harnesses with Lossless Multimodal Memory and Targeted VLA Improvement**
+
+9. **Failure Attribution and Memory Consolidation for Long-Horizon Manipulation with Vision-Language-Action Models**
+
+## 我的推荐
+
+- **首选第 1 个（Lucid Dreaming）**：比喻和你的方法完全对得上，"会核验的梦"正好区分了你和普通的文本 dreaming，也不会和世界模型那类 dreaming 混淆。
+- **如果最后做到了权重通道，用第 3 个（From Dreams to Weights）**，它最能体现方案 B 的贡献。
+- **学校登记的正式题目**可以用第 8 个，在 Exposé 和答辩里再用第 1 个作为系统名或副标题。
+
+## 两点提醒
+
+- 定题之前先在 Google Scholar 和 arXiv 搜一下关键短语，避免和已有论文重名。比如 "When Robots Sleep" 已经被用了，DreamVLA 这类名字也已经有人用过。
+- 题目不要承诺做不到的事。比如没有做真机实验的话，就别写 "real-world"；权重通道没做成的话，就别用第 3 个。
+
+如果你喜欢某一个，我可以帮你把 `main.tex` 的标题换掉，顺便调整引言的措辞，和标题呼应起来。
+
+---
+
+## 第 94 轮 · 用户
+
+重新编辑这个文件 让他可读性更强 而不是txt那样一段到底
+
+### 助手
+
+I'll check whether you've changed anything on GitHub first so I don't overwrite your edits, then restructure `main.tex`.
+
+*（工具：run_terminal_cmd）*
+
+*（工具：run_terminal_cmd）*
+
+*（工具：search_replace）*
+
+*（工具：run_terminal_cmd）*
+
+*（工具：read_file）*
+
+*（工具：read_file）*
+
+*（工具：read_file）*
+
+*（工具：read_file）*
+
+The layout reads much better. There's one small overflow warning; I'll find which line it points to.
+
+*（工具：read_file）*
+
+*（工具：run_terminal_cmd）*
+
+我重排了 `main.tex`，现在编译通过、没有警告，已推送到 GitHub 上一个新分支 `cursor/expose-readability-80a4`。
+
+## 改了什么
+
+**源码（你在 Cursor 里看到的样子）**
+- 每句话单独一行，不再是一整段挤在一行里。这样在编辑器里好读，git 也能精确显示改了哪一句。
+- 每一节前面加了分隔注释，比如 `% ==== Problem Statement ====`，滚动时一眼就能找到位置。
+- 示意图的代码里也按"在线循环 / 记忆与离线 / 箭头"分块加了注释。
+
+**PDF（读者看到的样子）**
+- **段落之间留空行**，取消了首行缩进，不再是一整块文字。
+- **问题陈述**：改成三条编号列表，每条有加粗的小标题（Lossy records / Unverified memory / No failure attribution）。
+- **相关工作**：新增一张**对比表**，列出 Harness VLA、ProactiveVLA、SERA、REFLECT、PEAM、PLD 在"无损多模态记录 / 离线证据核验 / 失败归因 / 写入 VLA 权重"四项上的覆盖情况，最后一行是你的论文，四项全有。审阅的人一眼就能看出空白在哪里。
+- **研究问题**：每个 RQ 前面加了关键词（Verification / Rules / Weights）。
+- **方法**：拆成四个小节（在线循环、Ledger、dreaming、两个输出通道），每节用列表写，dreaming 的三个角色和三类失败原因都单独列出来。
+- **评测计划**：分成环境、基线、消融、指标四条。
+- **贡献**：每条的关键词加粗。
+
+## 需要你确认的一点
+
+对比表里的勾是我根据目前读过的内容判断的，其中几项只能算"部分"。比如 ProactiveVLA 有无损存档，但只有视觉和动作，没有力和本体感觉，所以标的是 (✓)。正式提交前最好对照原文核对一遍。
+
+另外，正文从约 2.7 页增加到约 3.3 页，主要是表格和列表占了空间。如果有严格的 3 页限制，告诉我，我再压缩。
+
+## 怎么拿到这个版本
+
+1. 打开 [这个链接](https://github.com/mingxin0532/MA/pull/new/cursor/expose-readability-80a4)，点 **Create pull request**，再点 **Merge pull request**。
+2. 在本地 Cursor 的终端里运行 `git pull`，`main.tex` 就会更新。
+
+---
+
+## 第 95 轮 · 用户
+
+这个nb的题目帮我进行重新组织 包含 Memory consolidation , self improvement 以及 vla based harness这三个关键词
+
+### 助手
+
+下面每个题目都包含这三个关键词：**Memory Consolidation**、**Self-Improvement**、**VLA-Based Harness**。
+
+## 一、"响亮名字 + 副标题"
+
+1. **Lucid Dreaming for Robots: Evidence-Grounded Memory Consolidation for Self-Improving VLA-Based Harnesses**
+   保留了之前"清醒梦"的比喻，副标题把三个关键词串成一句话：通过有证据支撑的记忆整合，让基于 VLA 的 harness 自我改进。
+
+2. **Dream to Improve: Memory Consolidation as the Engine of Self-Improvement in VLA-Based Harnesses**
+   "Dream to Improve"简短有力。副标题把记忆整合定位为自我改进的"引擎"，主张很鲜明。
+
+3. **From Dreams to Weights: Memory Consolidation for Self-Improvement of VLA-Based Harnesses**
+   突出 dreaming 的结果最终能写进权重。适合方案 B 做成的情况。
+
+4. **Sleep on It: Offline Memory Consolidation for Self-Improving VLA-Based Robotic Harnesses**
+   习语加副标题，口语化又好记。
+
+## 二、主张型
+
+5. **Remember, Consolidate, Improve: Self-Improvement of VLA-Based Harnesses through Evidence-Grounded Memory Consolidation**
+   三个动词对应三步：无损记录 → 离线整理 → 自我改进，就是你系统的完整流程。
+
+6. **No Improvement Without Evidence: Memory Consolidation for Self-Improving VLA-Based Harnesses**
+   像一句原则口号，强调自我改进必须建立在证据核验之上。
+
+## 三、稳妥的学术标题（适合学校登记）
+
+7. **Memory Consolidation for Self-Improvement of VLA-Based Robotic Harnesses**
+   最简洁，三个关键词一个不落，没有任何修辞。
+
+8. **Self-Improving VLA-Based Harnesses via Evidence-Grounded Memory Consolidation and Targeted Policy Refinement**
+   最完整，同时点出"证据核验"和"定向改进策略"两个方法上的特点。
+
+## 我的推荐
+
+- **对外展示用第 1 个**：比喻鲜明，三个关键词都在副标题里，而且 "Evidence-Grounded" 点出了你和普通 dreaming 的区别。
+- **学校登记用第 7 个**：简洁规范，和第 1 个的内容完全一致，以后答辩时可以把第 1 个作为系统名或副标题。
+
+## 一点提醒
+
+"Self-Improvement" 这个词会让审稿人期待看到**策略本身真的变好了**，而不只是规则库变大。所以评测里一定要有"多轮之后成功率提升"和"同类失败复发率下降"这两个指标（现在 Exposé 的评测计划里已经有了）。如果最后做到了权重通道，再补上"去掉规则后成功率仍然提升"，自我改进的说服力会更强。
+
+选定之后告诉我，我把 `main.tex` 的标题换掉，并调整引言和贡献部分的措辞，和新标题呼应。
+
+---
+
+## 第 96 轮 · 用户
+
+@c:\Users\13370\.cursor\projects\c-Users-13370-Desktop-MA\terminals\1.txt:63-65 ?
+
+### 助手
+
+原因是路径差了一层。你把仓库克隆到了 `C:\Users\13370\Desktop\MA\MA`（`MA` 文件夹里面还有一个 `MA`），而终端当前在外层的 `C:\Users\13370\Desktop\MA`，这一层不是 git 仓库。
+
+## 解决办法
+
+先进入里面那一层，再拉取：
+
+```powershell
+cd MA
+git pull
+```
+
+注意：如果你还没在 GitHub 上合并那个 PR，`git pull` 拉到的还是旧版本。两种做法任选一种：
+
+- **先合并再拉取**（推荐）：打开 [这个链接](https://github.com/mingxin0532/MA/pull/new/cursor/expose-readability-80a4)，点 **Create pull request**，再点 **Merge pull request**，然后在终端运行 `git pull`。
+- **不合并，直接切到新分支看**：
+  ```powershell
+  git fetch
+  git checkout cursor/expose-readability-80a4
+  ```
+
+## 建议：直接打开里面那层文件夹
+
+在 Cursor 里点 **File → Open Folder**，选择 `C:\Users\13370\Desktop\MA\MA`（里面那层）。这样做有两个好处：
+
+1. 终端默认就在仓库目录里，不用每次都 `cd MA`。
+2. 仓库里的 `AGENTS.md` 会位于工作区的根目录，Cursor 才能正确读取它。本地的 agent 会因此自动知道先读哪些笔记、用中文回复。
+
+---
+
+## 第 97 轮 · 用户
+
+@c:\Users\13370\.cursor\projects\c-Users-13370-Desktop-MA\terminals\1.txt:74-86 我想直接放弃更改直接使用git上的版本
+
+### 助手
+
+运行下面两行就行：
+
+```powershell
+git restore expose/main.tex
+git pull
+```
+
+第一行把 `main.tex` 还原成上次拉取时的版本，丢掉你本地的修改；第二行拉取 GitHub 上的最新版本。从你的输出看（`Updating fae2e4a..4ab1ee1`），PR 已经合并进 `main` 了，所以 `git pull` 拉到的就是重新排版后的版本，不需要再切换分支。
+
+注意：本地对 `main.tex` 的修改会被**永久丢弃**，无法恢复。如果之后想放弃**所有**本地修改、让整个仓库和 GitHub 完全一致，可以用：
+
+```powershell
+git fetch
+git reset --hard origin/main
+```
+
+编译产生的 `.aux`、`.log`、`main.pdf` 等文件已经在 `.gitignore` 里了，不会受影响，也不会被提交。
+
+---
+
+## 第 98 轮 · 用户
+
+你为什么不能直接在我本地进行修改而是每次都上传到git
+
+### 助手
+
+因为我是**云端 agent**，运行在一台远程的云服务器上，碰不到你电脑上的文件。你在 Cursor 里打开这个对话时，看到的只是我的对话界面；我读写的是云服务器上那份仓库副本。所以要把改动交给你，只能经过 GitHub 中转：我推送，你拉取。
+
+## 想直接改本地文件，用本地 agent
+
+在 Cursor 里新开一个对话（`Ctrl + L`，或者点 Agent 面板的 **+**），在输入框下方的下拉菜单里选 **Local**，而不是 Cloud。本地 agent 运行在你自己的电脑上，会直接修改 `C:\Users\13370\Desktop\MA\MA` 里的文件，改完马上就能编译预览，不用 `git pull`。
+
+## 本地 agent 能不能接上我们的讨论
+
+能，仓库里已经为此准备好了：
+
+- **`AGENTS.md`**：本地 agent 打开仓库时会自动读取它，从中知道这是什么项目、先读哪些笔记，以及要用中文回复。前提是你在 Cursor 里打开的是里面那层 `MA` 文件夹。
+- **`notes/`**：三份记忆文档，包含你所有的决定和设计。
+- **`notes/conversation-log.md`**：我们完整的对话记录，本地 agent 需要时可以从里面搜索。
+
+它看不到这个对话窗口本身，但内容都在这些文件里。
+
+## 建议的分工
+
+| 用途 | 用哪个 |
+|---|---|
+| 改 `main.tex`、调格式、修编译错误等日常写作 | **本地 agent**：直接改，立刻预览 |
+| 查论文、调研、需要长时间运行的任务 | 可以继续用我（云端），结果通过 git 同步 |
+
+## 一个要注意的地方
+
+两边同时改同一个文件容易冲突，就像刚才 `git pull` 报的错。所以：
+- 本地改完记得**提交并推送**（`git add`、`git commit`、`git push`），我这边才能看到最新版本。
+- 让本地 agent 记录新的决定时，让它直接改 `notes/` 里的文件，这样两边的记忆保持一致。
+
+如果你决定以后主要在本地写，告诉我一声。之后我会在每次动手前先拉取最新版本，避免覆盖你的修改。
+
+---
+
+## 第 99 轮 · 用户
+
+我要如何让打开的本地agent可以看到之前的讨论并继承相关的记忆
+
+### 助手
+
+First I'll refresh the conversation log and notes in the repo so a local agent gets everything up to this point, including today's setup and title discussion.

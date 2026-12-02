@@ -51,5 +51,17 @@
 - 仓库：https://github.com/mingxin0532/MA 。`notes/` 存记忆文档和完整对话记录，`expose/` 存 LaTeX Exposé（英文），`AGENTS.md` 是给 agent 的入口。
 - 用户希望在本地 Cursor 里写，并延续这个 agent 的对话。以后更新记忆时，store 和仓库 `notes/` 两边同步。
 
+## 题目候选（12/02，未定）
+- 三个关键词必须包含：Memory Consolidation、Self-Improvement、VLA-Based Harness。
+- 对外展示首选：Lucid Dreaming for Robots: Evidence-Grounded Memory Consolidation for Self-Improving VLA-Based Harnesses
+- 学校登记首选：Memory Consolidation for Self-Improvement of VLA-Based Robotic Harnesses
+- 其他：Dream to Improve: ...；From Dreams to Weights: ...（适合方案 B 做成时）；Remember, Consolidate, Improve: ...
+- 用 Self-Improvement 就必须在评测里给出"多轮后成功率提升"和"同类失败复发率下降"；做到权重通道再加"去掉规则后成功率仍提升"。
+
+## 本地写作环境（12/02）
+- 本地仓库：`C:\Users\13370\Desktop\MA\MA`（在 Cursor 里打开里面这层，`AGENTS.md` 才在工作区根目录）。
+- 公司电脑的应用控制策略拦截了 TinyTeX；改用 MiKTeX。MiKTeX 的 latexmk 需要 Perl（建议 `winget install StrawberryPerl.StrawberryPerl`），否则用 pdflatex → bibtex → pdflatex ×2 的编译方式。
+- 日常写作用本地 agent（直接改本地文件）；云端 agent 只能通过 GitHub 推送，用户再 `git pull`。两边改同一文件前先同步，避免冲突。
+
 ## 待确认
 - 公司的 GPU 资源、真机时间、是否有现成的 VLA。
